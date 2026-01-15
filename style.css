@@ -1,0 +1,435 @@
+:root {
+  --primary-color: #00adb5;
+  --secondary-color: #393e46;
+  --bg-color: #222831;
+  --text-color: #eeeeee;
+  --panel-bg: #2d333b;
+  --hover-color: #00fff5;
+  --font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --lcd-bg: #899386;
+  --lcd-text: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Navigation */
+nav {
+  background-color: var(--secondary-color);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--primary-color);
+}
+
+/* Main Container */
+main {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.container {
+  background-color: var(--panel-bg);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 800px;
+  position: relative;
+}
+
+/* Scientific Calculator Styles */
+.scientific-container {
+  max-width: 600px;
+}
+
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.mode-indicators {
+  font-size: 0.8rem;
+  color: var(--primary-color);
+  display: flex;
+  gap: 10px;
+}
+
+.mode-btn {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  background: var(--secondary-color);
+  color: var(--text-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.mode-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--secondary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 5px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.mode-menu button {
+  background: none;
+  border: none;
+  padding: 10px;
+  text-align: left;
+  color: var(--text-color);
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mode-menu button:hover {
+  background: var(--primary-color);
+  color: var(--bg-color);
+}
+
+.output.scientific-display {
+  background-color: var(--lcd-bg);
+  color: var(--lcd-text);
+  font-family: "Courier New", monospace;
+  min-height: 80px;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.expression-line {
+  font-size: 1.1rem;
+  min-height: 1.2rem;
+  word-break: break-all;
+}
+
+.result-line {
+  font-size: 2rem;
+  text-align: right;
+  font-weight: bold;
+}
+
+/* Keyboard Grid */
+.keyboard-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.keyboard-grid button {
+  padding: 12px 5px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  background-color: #333;
+  color: #fff;
+  transition: filter 0.2s;
+  position: relative; /* For shift labels */
+}
+
+.shift-label {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.6rem;
+  color: #db9c00;
+  font-weight: bold;
+}
+
+.alpha-label {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 0.6rem;
+  color: #e91e63;
+  font-weight: bold;
+}
+
+.keyboard-grid button:hover {
+  filter: brightness(1.2);
+}
+
+.keyboard-grid .num-btn {
+  background-color: #555;
+  font-weight: bold;
+}
+
+.keyboard-grid .op-btn {
+  background-color: #222;
+  color: var(--primary-color);
+}
+
+.keyboard-grid .func-btn {
+  background-color: #222;
+  font-size: 0.9rem;
+}
+
+.keyboard-grid .equals-btn {
+  background-color: var(--primary-color);
+  color: #000;
+}
+
+.keyboard-grid .shift {
+  color: #db9c00;
+}
+
+.keyboard-grid .alpha {
+  color: #e91e63;
+}
+
+.keyboard-grid .small-text {
+  font-size: 0.75rem;
+}
+
+/* Extra Keys Panel */
+.extra-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.extra-keys button {
+  padding: 10px 5px;
+  font-size: 0.9rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  background-color: #444;
+  color: #fff;
+  transition: filter 0.2s;
+  border: 1px solid transparent;
+}
+
+.extra-keys button:hover {
+  filter: brightness(1.2);
+  border-color: var(--primary-color);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Overlay Panel */
+.overlay-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color); /* Darker background to stand out */
+  border-radius: 15px;
+  z-index: 50;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--secondary-color);
+}
+
+.overlay-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--primary-color);
+  padding-bottom: 10px;
+}
+
+.overlay-header button {
+  padding: 5px 15px;
+  background: var(--secondary-color);
+  border: 1px solid var(--primary-color);
+  color: var(--text-color);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.overlay-header button:hover {
+  background: var(--primary-color);
+  color: var(--bg-color);
+  #overlay-content button {
+    padding: 12px;
+    background: var(--secondary-color);
+    border: 1px solid transparent;
+    color: var(--text-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 100%;
+    text-align: left;
+    transition: all 0.2s;
+    margin-bottom: 10px;
+  }
+
+  #overlay-content button:hover {
+    border-color: var(--primary-color);
+    background: #444;
+  }
+}
+
+#overlay-content button {
+  padding: 12px;
+  background: var(--secondary-color);
+  border: 1px solid transparent;
+  color: var(--text-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+#overlay-content button:hover {
+  border-color: var(--primary-color);
+  background: #444;
+}
+
+/* General Input Styling for Overlay */
+.eqn-input-group {
+  margin-bottom: 15px;
+}
+
+.eqn-input-group label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.eqn-input-group input {
+  width: 100%;
+  padding: 8px;
+  background: #444;
+  border: 1px solid #666;
+  color: white;
+  border-radius: 4px;
+}
+
+/* Matrix/Currency/Unit Specifics (Preserved/Updated) */
+.converter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--primary-color);
+}
+
+input[type="number"],
+select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--secondary-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  width: 100%;
+}
+
+input[type="number"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.result-box {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  min-height: 2em;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.converter-form button {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  border: 1px solid transparent;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.converter-form button:hover {
+  border-color: var(--primary-color);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 600px) {
+  .keyboard-grid {
+    gap: 5px;
+  }
+  .keyboard-grid button {
+    padding: 10px 2px;
+    font-size: 0.9rem;
+  }
+}

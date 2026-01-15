@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Manual - UniCalc Pro</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      .manual-section {
+        margin-bottom: 2rem;
+      }
+      .manual-section h2 {
+        border-bottom: 1px solid var(--primary-color);
+        padding-bottom: 0.5rem;
+        text-align: left;
+      }
+      .key-combo {
+        background-color: #444;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: monospace;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="logo"
+        ><i class="fas fa-calculator"></i> UniCalc Pro</a
+      >
+      <ul>
+        <li><a href="index.html">Scientific</a></li>
+        <li><a href="currency.html">Currency</a></li>
+        <li><a href="units.html">Units</a></li>
+        <li><a href="manual.html" class="active">Manual</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <div class="container" style="max-width: 800px">
+        <h1 style="text-align: left">User Manual</h1>
+
+        <div class="manual-section">
+          <h2>Modes & Navigation</h2>
+          <p>
+            Click the <strong>MODE</strong> button to switch between different
+            calculator modes:
+          </p>
+          <ul>
+            <li><strong>COMP:</strong> General computations.</li>
+            <li>
+              <strong>CMPLX:</strong> Complex number calculations (e.g.,
+              <span class="key-combo">3 + 4i</span>).
+            </li>
+            <li><strong>STAT:</strong> Statistics (Mean, Deviation, Sums).</li>
+            <li>
+              <strong>BASE-N:</strong> Binary, Octal, Hexadecimal conversions.
+            </li>
+            <li>
+              <strong>EQN:</strong> Quadratic and Simultaneous Equation solver.
+            </li>
+          </ul>
+        </div>
+
+        <div class="manual-section">
+          <h2>Advanced Functions (SHIFT)</h2>
+          <p>
+            Press the
+            <span class="key-combo" style="color: #db9c00">SHIFT</span> key to
+            access yellow functions:
+          </p>
+          <ul>
+            <li>
+              <strong>Combinations (nCr):</strong> Shift +
+              <span class="key-combo">×</span>
+            </li>
+            <li>
+              <strong>Permutations (nPr):</strong> Shift +
+              <span class="key-combo">÷</span>
+            </li>
+            <li>
+              <strong>GCD:</strong> Shift + <span class="key-combo">7</span>
+            </li>
+            <li>
+              <strong>LCM:</strong> Shift + <span class="key-combo">8</span>
+            </li>
+            <li>
+              <strong>Random Number:</strong> Shift +
+              <span class="key-combo">.</span>
+            </li>
+            <li>
+              <strong>Inverse Trig:</strong> Shift + sin/cos/tan (e.g., asin,
+              acos)
+            </li>
+          </ul>
+        </div>
+
+        <div class="manual-section">
+          <h2>Complex Numbers</h2>
+          <p>
+            Switch to <strong>CMPLX</strong> mode. Use the special keys that
+            appear:
+          </p>
+          <ul>
+            <li><span class="key-combo">i</span> : Imaginary unit</li>
+            <li>
+              <span class="key-combo">arg()</span> : Calculate argument (angle)
+            </li>
+            <li><span class="key-combo">abs()</span> : Calculate magnitude</li>
+            <li><span class="key-combo">conj()</span> : Conjugate</li>
+          </ul>
+        </div>
+
+        <div class="manual-section">
+          <h2>Base-N Operations</h2>
+          <p>
+            Switch to <strong>BASE-N</strong> mode. Select your base (HEX, DEC,
+            OCT, BIN) using the keys. Use bitwise operators (AND, OR, XOR, NOT)
+            for logic.
+          </p>
+        </div>
+
+        <div class="manual-section">
+          <h2>Other Tools</h2>
+          <p>Use the navigation bar to access:</p>
+          <ul>
+            <li><strong>Currency:</strong> Real-time exchange rates.</li>
+            <li>
+              <strong>Units:</strong> Convert Length, Mass, Temperature, etc.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
